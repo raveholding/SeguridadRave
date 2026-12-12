@@ -65,7 +65,7 @@ try:
         check('llegada desarma y apaga noche', api('/api/v1/status')['armed'] is False and not pg.evaluate("document.body.classList.contains('ir')"))
         # Administración
         pg.locator('#btnAdmin').click(); pg.wait_for_timeout(300); pin(pg, '1234'); pg.wait_for_timeout(1500)
-        check('19 secciones (con Equipos e Integraciones)', pg.locator('#adminNav .nb').count() == 19)
+        check('20 secciones (con Equipos, Integraciones y Control de acceso)', pg.locator('#adminNav .nb').count() == 20)
         pg.wait_for_selector('#cfgForm .cfgcard', timeout=8000)
         titles = pg.locator('#cfgForm .cfgcard h3').all_inner_texts()
         check('grupo Sector e IA', 'Sector e inteligencia artificial' in titles, titles)
